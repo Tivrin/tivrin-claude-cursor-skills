@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tivrin-public": {
+      "url": "https://tivrin.com/mcp/public"
+    },
+    "tivrin": {
+      "url": "https://tivrin.com/mcp"
+    }
+  }
+}

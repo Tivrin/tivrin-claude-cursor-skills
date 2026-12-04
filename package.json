@@ -1,0 +1,36 @@
+{
+  "name": "tivrin-claude-cursor-skills",
+  "version": "1.0.0",
+  "description": "Ready-to-install Claude Code Skill, Cursor rules, Windsurf rules, GitHub Copilot instructions, Cline rules & ChatGPT Custom GPT Actions OpenAPI 3.1 template for live Tivrin job search, stated salaries & ATS matching.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "tivrin-ide-skills": "./bin/install.mjs"
+  },
+  "scripts": {
+    "install-skills": "node bin/install.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tivrin/tivrin-claude-cursor-skills.git"
+  },
+  "homepage": "https://tivrin.com/connector",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "cursorrules",
+    "cursor",
+    "windsurf",
+    "github-copilot",
+    "cline",
+    "chatgpt-actions",
+    "openapi",
+    "mcp",
+    "job-search",
+    "tivrin"
+  ]
+}

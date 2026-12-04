@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "tivrin-public": {
+      "type": "http",
+      "url": "https://tivrin.com/mcp/public"
+    },
+    "tivrin": {
+      "type": "http",
+      "url": "https://tivrin.com/mcp"
+    }
+  }
+}

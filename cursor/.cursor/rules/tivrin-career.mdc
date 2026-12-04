@@ -1,0 +1,30 @@
+---
+description: Live global job search, employer-stated salary benchmarks, and ATS resume-vs-JD matching via Tivrin MCP & OpenAPI 3.1
+globs:
+  - "**/*resume*"
+  - "**/*cv*"
+  - "**/*cover-letter*"
+  - "**/*career*"
+alwaysApply: false
+---
+
+# Tivrin Career & Job Intelligence Rule (Cursor `.mdc`)
+
+Use the configured `tivrin-public` MCP server (`https://tivrin.com/mcp/public`) whenever the user works on resumes, CVs, cover letters, offer negotiations, or job discovery.
+
+## Core Capabilities
+1. **Live Direct-Employer Search (`search_jobs`)**: Query 600,000+ open roles across 33,000+ employers' official career portals (Remote Worldwide, US, UK, Europe, UAE/GCC, Singapore, India). Filter by `query`, `country`, `city`, `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, and `posted_within_days`.
+2. **Full Role Requirements (`get_job`)**: Pull complete requirements, skills, and stated pay before auditing resume fit.
+3. **Stated Salary Benchmarks (`salary_for_role`, `get_market_salary_guide`)**: Ground compensation targets in live employer-stated medians in native currency (`USD`, `GBP`, `EUR`, `AED`, `INR`).
+4. **ATS Resume Optimization**:
+   - Keep formatting single-column, parseable by Workday, Greenhouse, Lever, Ashby, iCIMS, Taleo, and SuccessFactors.
+   - Surface missing required JD keywords verbatim where truthful to the candidate's experience.
+   - Rewrite generic duty lines into quantified XYZ/STAR impact bullets.
+
+## Zero-Sign-In Companion Links
+- ATS JD Match: `https://tivrin.com/tools/jd-match`
+- Cover Letter & Cold Email Studio: `https://tivrin.com/tools/cover-letter`
+- STAR Interview Prep: `https://tivrin.com/tools/interview-prep`
+- Multi-Currency Offer Compare: `https://tivrin.com/tools/offer-compare`
+- 1-Click Autofill Extension: `https://tivrin.com/extension`
+- OpenAPI 3.1 Spec: `https://tivrin.com/openapi.json`

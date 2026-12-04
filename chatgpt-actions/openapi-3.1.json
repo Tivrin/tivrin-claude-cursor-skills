@@ -1,0 +1,282 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tivrin Public Job Search, Stated-Salary & Hiring API",
+    "version": "1.0.0",
+    "description": "Zero-auth public API for Tivrin (https://tivrin.com) indexing 600,000+ live direct-employer open roles across 33,000+ companies worldwide. Import directly from https://tivrin.com/openapi.json (mirror: https://tivrin.com/api/public/openapi.json) into ChatGPT Custom GPT Actions, OpenAI Assistants, LangChain, CrewAI, or AutoGen.",
+    "contact": {
+      "name": "Tivrin Developer Ecosystem",
+      "url": "https://tivrin.com/connector",
+      "email": "team@tivrin.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/Tivrin/tivrin-claude-cursor-skills/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://tivrin.com",
+      "description": "Tivrin Production API (zero auth, CORS enabled)"
+    }
+  ],
+  "externalDocs": {
+    "description": "Tivrin Public MCP Server Card & llms.txt Discovery",
+    "url": "https://tivrin.com/llms.txt"
+  },
+  "x-mcp": {
+    "publicEndpoint": "https://tivrin.com/mcp/public",
+    "oauthEndpoint": "https://tivrin.com/mcp",
+    "serverCard": "https://tivrin.com/.well-known/mcp/server-card.json",
+    "llmsTxt": "https://tivrin.com/llms.txt"
+  },
+  "paths": {
+    "/api/widget/jobs": {
+      "get": {
+        "operationId": "searchJobs",
+        "summary": "Search live direct-employer jobs across 600,000+ open roles",
+        "description": "Returns fresh verified job openings synced directly from employers' official career portals. Supports filtering by topic, role/query, company, city, campus, and remote eligibility.",
+        "parameters": [
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "description": "Curated market topic slice.",
+            "schema": {
+              "type": "string",
+              "enum": ["remote", "tech", "ai-ml", "finance", "freshers", "internships", "gulf", "global"]
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Role keywords to match (e.g. 'staff backend engineer', 'product manager').",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "General search query across job title, skills, and company.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "company",
+            "in": "query",
+            "required": false,
+            "description": "Employer name or slug filter.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "City name filter (e.g. 'London', 'Dubai', 'Bengaluru', 'New York').",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "campus",
+            "in": "query",
+            "required": false,
+            "description": "Campus or university portal slug filter.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "remote",
+            "in": "query",
+            "required": false,
+            "description": "Filter to remote-eligible openings ('1' or 'true').",
+            "schema": { "type": "string", "enum": ["1", "true"] }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of jobs to return (1 to 30).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 30, "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live matching verified jobs",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/salary-benchmarks": {
+      "get": {
+        "operationId": "getSalaryBenchmarks",
+        "summary": "Fetch live employer-stated salary benchmarks by role, city & experience",
+        "description": "Returns salary percentiles computed strictly from live employer-stated compensation bands in native or converted currencies.",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Role title or keyword (e.g. 'software engineer', 'data scientist', 'fp&a manager').",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "required": false,
+            "description": "Field category identifier (e.g. 'software', 'data-science', 'finance', 'product').",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Target city filter.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "experience",
+            "in": "query",
+            "required": false,
+            "description": "Experience band filter.",
+            "schema": { "type": "string", "enum": ["fresher", "1-3", "3-7", "7+"] }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "description": "Output display currency.",
+            "schema": { "type": "string", "enum": ["USD", "INR", "AED", "GBP", "EUR"] }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employer-stated salary benchmark statistics",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/employers/badge-search": {
+      "get": {
+        "operationId": "searchHiringEmployers",
+        "summary": "Search 33,000+ active hiring employers and their live badge slugs",
+        "description": "Looks up verified hiring employers indexed on Tivrin with active open role counts and SVG badge slugs.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Company name query.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of employers to return (1 to 20).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching verified employers",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/badge/hiring/{slug}": {
+      "get": {
+        "operationId": "getHiringBadgeSvg",
+        "summary": "Render a live SVG Hiring Badge for any verified employer slug",
+        "description": "Returns a crisp SVG badge displaying the employer's live open-role count on Tivrin.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Employer slug from searchHiringEmployers (e.g. 'accenture-53').",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "theme",
+            "in": "query",
+            "required": false,
+            "description": "Badge color theme.",
+            "schema": { "type": "string", "enum": ["dark", "light"], "default": "dark" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live SVG hiring badge",
+            "content": {
+              "image/svg+xml": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/rss/{topic}": {
+      "get": {
+        "operationId": "getTopicFeed",
+        "summary": "Retrieve live RSS, Atom, or JSON Feed 1.1 listings for a job topic",
+        "description": "Returns the newest direct-employer openings for a topic slice in RSS 2.0, Atom 1.0, or JSON Feed 1.1 format.",
+        "parameters": [
+          {
+            "name": "topic",
+            "in": "path",
+            "required": true,
+            "description": "Topic feed slug.",
+            "schema": {
+              "type": "string",
+              "enum": ["remote", "tech", "ai-ml", "finance", "freshers", "internships", "gulf", "global"]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "Output syndication format.",
+            "schema": { "type": "string", "enum": ["rss", "atom", "json"], "default": "json" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Number of items to return (1 to 50).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Topic job feed payload",
+            "content": {
+              "application/feed+json": {
+                "schema": { "type": "object" }
+              },
+              "application/rss+xml": {
+                "schema": { "type": "string" }
+              },
+              "application/atom+xml": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tivrin-public": {
+      "url": "https://tivrin.com/mcp/public",
+      "transportType": "streamableHttp",
+      "disabled": false
+    }
+  }
+}
