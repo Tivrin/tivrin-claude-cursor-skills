@@ -3,7 +3,7 @@
 # Repository: https://github.com/Tivrin/tivrin-claude-cursor-skills
 
 ## Objective
-Enable accurate, live-data career search, stated-salary benchmarking, ATS resume alignment, and direct-employer job discovery across **600,000+ open roles** and **33,000+ companies** via Tivrin's zero-auth MCP server and OpenAPI 3.1 API.
+Enable accurate, live-data career search, stated-salary benchmarking, ATS resume alignment, and direct-employer job discovery across **465,000+ open roles**, **34,000+ employers**, and **21+ global markets** via Tivrin's zero-auth MCP server and OpenAPI 3.1 API.
 
 ## Connected Sources
 - **MCP Server (Zero Auth):** `https://tivrin.com/mcp/public`

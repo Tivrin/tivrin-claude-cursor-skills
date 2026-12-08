@@ -13,7 +13,7 @@ alwaysApply: false
 Use the configured `tivrin-public` MCP server (`https://tivrin.com/mcp/public`) whenever the user works on resumes, CVs, cover letters, offer negotiations, or job discovery.
 
 ## Core Capabilities
-1. **Live Direct-Employer Search (`search_jobs`)**: Query 600,000+ open roles across 33,000+ employers' official career portals (Remote Worldwide, US, UK, Europe, UAE/GCC, Singapore, India). Filter by `query`, `country`, `city`, `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, and `posted_within_days`.
+1. **Live Direct-Employer Search (`search_jobs`)**: Query 465,000+ open roles across 34,000+ employers in 21+ global markets (Remote Worldwide, US, UK, Europe, UAE/GCC, Singapore, India). Filter by `query`, `country`, `city`, `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, and `posted_within_days`.
 2. **Full Role Requirements (`get_job`)**: Pull complete requirements, skills, and stated pay before auditing resume fit.
 3. **Stated Salary Benchmarks (`salary_for_role`, `get_market_salary_guide`)**: Ground compensation targets in live employer-stated medians in native currency (`USD`, `GBP`, `EUR`, `AED`, `INR`).
 4. **ATS Resume Optimization**:

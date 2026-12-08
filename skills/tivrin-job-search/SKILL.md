@@ -1,6 +1,6 @@
 ---
 name: tivrin-job-search
-description: Search 600,000+ live direct-employer jobs across 33,000+ companies, benchmark employer-stated salaries across Global Remote, US, UK, Europe, UAE/GCC, Singapore & India, grade ATS resume-vs-JD match, and draft targeted outreach using Tivrin's zero-auth MCP server and OpenAPI 3.1 endpoints.
+description: Search 465,000+ live direct-employer roles across 34,000+ employers in 21+ global markets (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), benchmark employer-stated salaries, grade ATS resume-vs-JD match, and draft targeted outreach using Tivrin's zero-auth MCP server and OpenAPI 3.1 endpoints.
 ---
 
 # Tivrin Career & Live Job Search Skill (Claude Code & Agent Skills)
@@ -30,11 +30,13 @@ claude mcp add --transport http tivrin https://tivrin.com/mcp
 
 | Tool | Purpose | Key Parameters |
 | :--- | :--- | :--- |
-| `search_jobs` | Search 600,000+ open roles synced from 33,000+ employers' direct career portals | `query`, `city`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, `currency`, `limit` |
+| `search_jobs` | Search 465,000+ open roles synced from 34,000+ employers across 21+ global markets | `query`, `city`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, `currency`, `limit` |
 | `get_job` | Fetch full role requirements, employer-stated pay band, work mode, and official apply link | `job_id` or `slug` |
 | `list_fields` | List supported role categories and live open-role counts | none |
 | `salary_for_role` | Query real employer-stated salary percentiles for any role and market | `role`, `city`, `country`, `experience_years` |
 | `get_market_salary_guide` | Inspect field-level stated compensation bands across experience levels | `field`, `city` |
+| `preview_candidate_demand` | Preview aggregate verified candidate availability tier (zero PII) with direct publish links | `role`, `skills`, `location`, `country` |
+| `draft_job_post_link` | Turn a role brief into a structured JD and 20-second web/WhatsApp publish link | `role_title`, `location`, `skills`, `company_name`, `pay`, `employment_type` |
 
 ## 3. Zero-Auth REST & OpenAPI 3.1 Fallbacks
 

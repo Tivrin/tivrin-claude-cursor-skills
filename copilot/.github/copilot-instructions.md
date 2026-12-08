@@ -1,6 +1,6 @@
 # GitHub Copilot Custom Instructions — Tivrin Live Job Search & ATS Intelligence
 
-Copy this file to `.github/copilot-instructions.md` in your repository (and pair with `.vscode/mcp.json`) so GitHub Copilot Chat and Agent Mode can query **600,000+ live verified roles** across **33,000+ employers** directly inside VS Code, Visual Studio, and JetBrains IDEs.
+Copy this file to `.github/copilot-instructions.md` in your repository (and pair with `.vscode/mcp.json`) so GitHub Copilot Chat and Agent Mode can query **465,000+ live verified roles** across **34,000+ employers** in **21+ global markets** directly inside VS Code, Visual Studio, and JetBrains IDEs.
 
 ## Live MCP & REST Endpoints
 
