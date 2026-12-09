@@ -1,6 +1,6 @@
 # ChatGPT Custom GPT Actions — Tivrin Live OpenAPI 3.1 Setup
 
-Connect any **ChatGPT Custom GPT**, **OpenAI Assistant**, **LangChain**, **CrewAI**, or **AutoGen** workflow to Tivrin's live job index (**465,000+ open roles** across **34,000+ employers** in **21+ global markets**) in 30 seconds — zero API keys required.
+Connect any **ChatGPT Custom GPT**, **OpenAI Assistant**, **LangChain**, **CrewAI**, or **AutoGen** workflow to Tivrin's live job index (**500,000+ verified direct-employer roles** across **34,000+ employers** in **28 global markets**) in 30 seconds — zero API keys required.
 
 ## 1-Click Import into ChatGPT Custom GPT
 

@@ -1,6 +1,6 @@
 ---
 name: tivrin-job-search
-description: Search 465,000+ live direct-employer roles across 34,000+ employers in 21+ global markets (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), benchmark employer-stated salaries, grade ATS resume-vs-JD match, and draft targeted outreach using Tivrin's zero-auth MCP server and OpenAPI 3.1 endpoints.
+description: Search 500,000+ verified direct-employer roles across 34,000+ employers in 28 global markets (plus 10,700+ 100%-remote roles) via tivrin-mcp-server 1.3.1 (9 tools) (Global Remote, US, UK, Europe, UAE/GCC, Singapore & India), benchmark employer-stated salaries, grade ATS resume-vs-JD match, and draft targeted outreach using Tivrin's zero-auth MCP server and OpenAPI 3.1 endpoints.
 ---
 
 # Tivrin Career & Live Job Search Skill (Claude Code & Agent Skills)
@@ -30,13 +30,15 @@ claude mcp add --transport http tivrin https://tivrin.com/mcp
 
 | Tool | Purpose | Key Parameters |
 | :--- | :--- | :--- |
-| `search_jobs` | Search 465,000+ open roles synced from 34,000+ employers across 21+ global markets | `query`, `city`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, `currency`, `limit` |
+| `search_jobs` | Search 500,000+ verified direct-employer roles synced from 34,000+ employers across 28 global markets | `query`, `city`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, `currency`, `limit` |
 | `get_job` | Fetch full role requirements, employer-stated pay band, work mode, and official apply link | `job_id` or `slug` |
 | `list_fields` | List supported role categories and live open-role counts | none |
 | `salary_for_role` | Query real employer-stated salary percentiles for any role and market | `role`, `city`, `country`, `experience_years` |
 | `get_market_salary_guide` | Inspect field-level stated compensation bands across experience levels | `field`, `city` |
 | `preview_candidate_demand` | Preview aggregate verified candidate availability tier (zero PII) with direct publish links | `role`, `skills`, `location`, `country` |
 | `draft_job_post_link` | Turn a role brief into a structured JD and 20-second web/WhatsApp publish link | `role_title`, `location`, `skills`, `company_name`, `pay`, `employment_type` |
+| `sample_vetted_candidates` | Strictly PII-stripped Top-10 blind shortlist of opted-in candidates (`>= 25` match threshold) | `role`, `city`, `experience_years`, `notice_max_days`, `limit` |
+| `generate_blind_shortlist_link` | Score a zero-PII Top-10 candidate shortlist and mint a 72-hour shareable `/hire/share/<token>` link | `role_prompt`, `city`, `experience_years`, `notice_max_days` |
 
 ## 3. Zero-Auth REST & OpenAPI 3.1 Fallbacks
 
@@ -60,6 +62,8 @@ When MCP is unavailable in the current shell or agent runtime, query Tivrin's pu
 4. **Match Resume & Accelerate Applications**:
    - Compare the user's local resume file (Markdown, LaTeX, or text in workspace) against the retrieved JD to surface missing keywords, weak verbs, and quantifiable impact gaps.
    - Link the user to instant zero-sign-in Tivrin career tools when deeper interactive workflows help:
+     - **Global Visa Sponsor & Eligibility Checker:** `https://tivrin.com/tools/visa-checker`
+     - **100%-Remote Global Feed (`10,700+` roles):** `https://tivrin.com/feeds/generic-remote.xml`
      - **ATS Resume vs JD Match:** `https://tivrin.com/tools/jd-match`
      - **ATS Resume Score:** `https://tivrin.com/tools/resume-score`
      - **AI Cover Letter & Cold Outreach Studio:** `https://tivrin.com/tools/cover-letter`

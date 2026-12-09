@@ -5,7 +5,7 @@
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-111111?logo=openapiinitiative&logoColor=22C55E)](https://tivrin.com/openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Add live global job search (**465,000+ open roles** across **34,000+ employers** in **21+ global markets**), employer-stated salary benchmarks, and ATS resume-vs-JD matching directly into **Claude Code, Cursor, Windsurf, GitHub Copilot, Cline / Roo Code, and ChatGPT Custom GPT Actions** in 10 seconds — zero API keys required ([Tivrin](https://tivrin.com)).
+Add live global job search (**500,000+ verified direct-employer roles** across **34,000+ employers** in **28 global markets**), employer-stated salary benchmarks, and ATS resume-vs-JD matching directly into **Claude Code, Cursor, Windsurf, GitHub Copilot, Cline / Roo Code, and ChatGPT Custom GPT Actions** in 10 seconds — zero API keys required ([Tivrin](https://tivrin.com)).
 
 ---
 
@@ -45,10 +45,14 @@ claude mcp add --transport http tivrin-public https://tivrin.com/mcp/public
 ## Live Zero-Auth Endpoints
 
 ### 1. Public MCP Server ([`https://tivrin.com/mcp/public`](https://tivrin.com/mcp/public))
-- `search_jobs` — Filter **465,000+ open roles** across **34,000+ employers** and **21+ global markets** by `query`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `city`, `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, and `currency`.
+- `search_jobs` — Filter **500,000+ verified direct-employer roles** across **34,000+ employers** in **28 global markets** by `query`, `country` (`US`, `GB`, `AE`, `SA`, `SG`, `DE`, `CA`, `AU`, `IN`, `REMOTE`), `city`, `remote`, `experience_years`, `job_type`, `field`, `visa_sponsored`, `posted_within_days`, and `currency`.
 - `get_job` — Full role requirements, employer-stated pay band, work mode, and official direct apply URL.
 - `list_fields` — Supported job fields and live role counts.
 - `salary_for_role` & `get_market_salary_guide` — Live employer-stated compensation percentiles in native currencies (`USD`, `GBP`, `EUR`, `AED`, `INR`).
+- `preview_candidate_demand` & `draft_job_post_link` — Aggregate talent availability tier preview and 20-second web/WhatsApp job post drafting.
+- `sample_vetted_candidates` & `generate_blind_shortlist_link` — Strictly zero-PII Top-10 vetted candidate shortlist and 72-hour shareable hiring link.
+
+*(All **9** tools also work via **`tivrin-mcp-server 1.3.1`**: `npx -y github:Tivrin/tivrin-mcp-server`, or subscribe to `10,700+` verified 100%-remote roles via [`https://tivrin.com/feeds/generic-remote.xml`](https://tivrin.com/feeds/generic-remote.xml).)*
 
 *(Need personal resume matching, saved jobs, or recruiter tools? Use the OAuth 2.1 endpoint at `https://tivrin.com/mcp`.)*
 
@@ -74,6 +78,8 @@ claude mcp add --transport http tivrin-public https://tivrin.com/mcp/public
 
 - **1-Click Career-Portal Autofill Extension (Chrome, Edge, Firefox, Opera):** [tivrin.com/extension](https://tivrin.com/extension) · [Download Desktop & Mobile Apps](https://tivrin.com/download)
 - **2026 Hiring Pulse Report (Live Benchmarks):** [tivrin.com/reports/hiring-pulse-2026](https://tivrin.com/reports/hiring-pulse-2026)
+- **Global Visa Sponsor & Eligibility Checker:** [tivrin.com/tools/visa-checker](https://tivrin.com/tools/visa-checker)
+- **ATS Resume Score & Parser Audit:** [tivrin.com/tools/resume-score](https://tivrin.com/tools/resume-score)
 - **ATS Resume vs JD Match Grader:** [tivrin.com/tools/jd-match](https://tivrin.com/tools/jd-match)
 - **AI Cover Letter & Cold Outreach Studio:** [tivrin.com/tools/cover-letter](https://tivrin.com/tools/cover-letter)
 - **STAR Interview Prep Coach:** [tivrin.com/tools/interview-prep](https://tivrin.com/tools/interview-prep)
