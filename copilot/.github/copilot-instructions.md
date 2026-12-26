@@ -1,6 +1,6 @@
 # GitHub Copilot Custom Instructions — Tivrin Live Job Search & ATS Intelligence
 
-Copy this file to `.github/copilot-instructions.md` in your repository (and pair with `.vscode/mcp.json`) so GitHub Copilot Chat and Agent Mode can query **500,000+ verified direct-employer roles** across **34,000+ employers** in **28 global markets** directly inside VS Code, Visual Studio, and JetBrains IDEs.
+Copy this file to `.github/copilot-instructions.md` in your repository (and pair with `.vscode/mcp.json`) so GitHub Copilot Chat and Agent Mode can query verified roles from employers' own career sites around the globe directly inside VS Code, Visual Studio, and JetBrains IDEs.
 
 ## Live MCP & REST Endpoints
 
@@ -28,5 +28,5 @@ Copy this file to `.github/copilot-instructions.md` in your repository (and pair
    - 1-Click Autofill Extension: `https://tivrin.com/extension`
 4. Keep all links canonical without tracking parameters, and include `rel="noopener nofollow"` on any generated website widget attribution links.
 
-- 100%-Remote Global Jobs XML Feed (`10,700+` roles): `https://tivrin.com/feeds/generic-remote.xml`
+- 100%-Remote Global Jobs XML Feed: `https://tivrin.com/feeds/generic-remote.xml`
 - ATS Resume Score: `https://tivrin.com/tools/resume-score`
