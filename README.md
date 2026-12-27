@@ -1,7 +1,7 @@
 # Tivrin AI IDE Skills, Rules & ChatGPT Actions Pack
 
 [![Validate IDE Skills](https://github.com/Tivrin/tivrin-claude-cursor-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Tivrin/tivrin-claude-cursor-skills/actions/workflows/validate.yml)
-[![MCP Public](https://img.shields.io/badge/MCP-Zero_Auth_Live-111111?logo=anthropic&logoColor=FACC15)](https://tivrin.com/connector)
+[![MCP Public](https://img.shields.io/badge/MCP-Zero_Auth_Live-111111?logo=anthropic&logoColor=8FA2FF)](https://tivrin.com/connector)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-111111?logo=openapiinitiative&logoColor=22C55E)](https://tivrin.com/openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
